@@ -95,7 +95,7 @@ const $=id=>document.getElementById(id),sizes=[2,5,10],money=n=>n==null?'Consult
 const sizeHelp=['Para conocer el aroma.','Para probarlo varios días.','Para usarlo más seguido.'];
 const profiles={
   "1": [
-    "Cítrico, limpio y amaderado.",
+    "Bergamota y cedro con una sensación de ropa recién lavada.",
     [
       "Uso diario",
       "Oficina"
@@ -103,7 +103,7 @@ const profiles={
     "bergamota, flor de azahar, cedro"
   ],
   "2": [
-    "Floral y delicadamente dulce.",
+    "Peonía suave con un fondo de vainilla.",
     [
       "Uso diario",
       "Citas"
@@ -111,7 +111,7 @@ const profiles={
     "bergamota, peonía, vainilla"
   ],
   "3": [
-    "Floral y dulce, de fondo cálido.",
+    "Tuberosa y jazmín con el dulzor cálido de la tonka.",
     [
       "Citas",
       "Salidas de noche"
@@ -119,7 +119,7 @@ const profiles={
     "tuberosa, jazmín, haba tonka"
   ],
   "4": [
-    "Afrutado y avainillado.",
+    "Cereza negra y rosa sobre una base de vainilla.",
     [
       "Citas",
       "Salidas de noche"
@@ -127,7 +127,7 @@ const profiles={
     "cereza negra, rosa, vainilla"
   ],
   "5": [
-    "Cálido y amaderado, con cuero.",
+    "Cuero cálido con un toque oscuro de cacao.",
     [
       "Citas",
       "Salidas de noche"
@@ -135,7 +135,7 @@ const profiles={
     "salvia, cuero, cacao"
   ],
   "6": [
-    "Especiado y dulce.",
+    "Pimienta negra y cedro con un fondo dulce de tonka.",
     [
       "Citas",
       "Salidas de noche"
@@ -151,7 +151,7 @@ const profiles={
     "pitaya, frangipani, vainilla"
   ],
   "8": [
-    "Aromático y dulce.",
+    "Lavanda aromática con regaliz y vainilla.",
     [
       "Citas",
       "Salidas de noche"
@@ -159,7 +159,7 @@ const profiles={
     "lavanda, regaliz, vainilla"
   ],
   "9": [
-    "Fresco, cítrico y amaderado.",
+    "Cidra fresca y chispeante con un fondo de teca.",
     [
       "Uso diario",
       "Actividades al aire libre"
@@ -167,7 +167,7 @@ const profiles={
     "cidra, jazmín, madera de teca"
   ],
   "10": [
-    "Floral afrutado y ligero.",
+    "Toronja y membrillo sobre un almizcle ligero.",
     [
       "Uso diario",
       "Citas"
@@ -175,7 +175,7 @@ const profiles={
     "toronja, membrillo, almizcle blanco"
   ],
   "11": [
-    "Floral afrutado y suave.",
+    "Rosa y jazmín suaves con un toque jugoso de membrillo.",
     [
       "Uso diario",
       "Citas"
@@ -183,7 +183,7 @@ const profiles={
     "membrillo, rosa, jazmín"
   ],
   "12": [
-    "Cítrico con fondo amaderado.",
+    "Cidra fresca con un fondo de ámbar.",
     [
       "Uso diario",
       "Oficina"
@@ -191,7 +191,7 @@ const profiles={
     "cidra, jazmín, ámbar"
   ],
   "13": [
-    "Cálido y envolvente.",
+    "Naranja y pachulí con un fondo cálido de vainilla.",
     [
       "Citas",
       "Salidas de noche"
@@ -207,7 +207,7 @@ const profiles={
     "mandarina, menta, haba tonka"
   ],
   "15": [
-    "Fresco y amaderado.",
+    "Cítricos frescos con incienso y sándalo.",
     [
       "Uso diario",
       "Oficina"
@@ -223,7 +223,7 @@ const profiles={
     "manzana, salvia, madera de ámbar"
   ],
   "17": [
-    "Cítrico y aromático.",
+    "Limón y menta frescos sobre un fondo de cedro.",
     [
       "Uso diario",
       "Actividades al aire libre"
@@ -231,7 +231,7 @@ const profiles={
     "limón, menta, cedro"
   ],
   "18": [
-    "Floral y fresco.",
+    "Flor de azahar y lavanda con la ligereza del té blanco.",
     [
       "Uso diario",
       "Citas"
@@ -239,7 +239,7 @@ const profiles={
     "lavanda, flor de azahar, té blanco"
   ],
   "19": [
-    "Especiado con carácter de cuero.",
+    "Jengibre especiado con un fondo marcado de cuero.",
     [
       "Citas",
       "Salidas de noche"
@@ -271,7 +271,7 @@ const profiles={
     "vainilla, orquídea de vainilla, acorde ozónico"
   ],
   "23": [
-    "Fresco y aromático, con fondo amaderado.",
+    "Cítricos frescos y abeto sobre un fondo almizclado.",
     [
       "Uso diario",
       "Actividades al aire libre"
@@ -279,7 +279,7 @@ const profiles={
     "cítricos, abeto, almizcle"
   ],
   "24": [
-    "Atalcado, cálido y elegante.",
+    "Iris atalcado con ámbar cálido y cuero.",
     [
       "Salidas de noche",
       "Eventos especiales"
@@ -399,7 +399,7 @@ const profiles={
     "romero, lavanda, musgo de roble"
   ],
   "39": [
-    "Aromático con fondo dulce.",
+    "Lavanda y flor de azahar sobre un fondo dulce de vainilla.",
     [
       "Citas",
       "Salidas de noche"
@@ -487,7 +487,7 @@ const profiles={
     "sándalo, castaña"
   ],
   "50": [
-    "Dulce, cálido y especiado.",
+    "Dulce de toffee y vainilla con un toque cálido de canela.",
     [
       "Citas",
       "Salidas de noche"
@@ -495,7 +495,7 @@ const profiles={
     "canela, toffee, vainilla"
   ],
   "51": [
-    "Cálido y especiado, con tabaco.",
+    "Tabaco especiado con canela y un toque de castaña.",
     [
       "Citas",
       "Salidas de noche"
@@ -519,7 +519,7 @@ const profiles={
     "bergamota, vainilla, cuero"
   ],
   "54": [
-    "Dulce y avainillado.",
+    "Vainilla dulce de estilo goloso.",
     [
       "Citas",
       "Salidas de noche"
@@ -527,7 +527,7 @@ const profiles={
     "vainilla"
   ],
   "55": [
-    "Fresco al inicio, con un fondo dulce.",
+    "Menta y manzana frescas con un fondo dulce de vainilla.",
     [
       "Citas",
       "Salidas de noche"
@@ -599,7 +599,7 @@ const profiles={
     "bergamota, té verde, almizcle"
   ],
   "64": [
-    "Fresco y aromático, con fondo amaderado.",
+    "Bergamota y lavanda frescas sobre un fondo seco de vetiver.",
     [
       "Uso diario",
       "Oficina"
@@ -655,7 +655,7 @@ const profiles={
     "pera, guayaba, orquídea"
   ],
   "71": [
-    "Tropical y afrutado.",
+    "Tropical y jugoso, con papaya, piña y melocotón.",
     [
       "Citas",
       "Eventos especiales"
@@ -719,7 +719,7 @@ const profiles={
     "enebro, pino, musgo de roble"
   ],
   "79": [
-    "Afrutado, dulce y especiado.",
+    "Piña dulce y crema tostada con un toque de cúrcuma.",
     [
       "Citas",
       "Salidas de noche"
@@ -743,7 +743,7 @@ const profiles={
     "azafrán, jazmín, ámbar"
   ],
   "82": [
-    "Floral y almizclado.",
+    "Jazmín y almizcle blanco con una salida cítrica.",
     [
       "Citas",
       "Eventos especiales"
@@ -791,7 +791,7 @@ const profiles={
     ""
   ],
   "88": [
-    "Floral oscuro y terroso.",
+    "Orquídea oscura con el carácter terroso de la trufa y el pachulí.",
     [
       "Citas",
       "Salidas de noche"
@@ -847,7 +847,7 @@ const profiles={
     "chocolate, pistacho, vainilla"
   ],
   "95": [
-    "Floral cremoso, de fondo dulce.",
+    "Orquídea cremosa con un fondo dulce de vainilla.",
     [
       "Citas",
       "Eventos especiales"
@@ -855,7 +855,7 @@ const profiles={
     "flor de la pasión, orquídea, vainilla"
   ],
   "96": [
-    "Amaderado y especiado.",
+    "Cardamomo especiado y sándalo con un toque atalcado de iris.",
     [
       "Uso diario",
       "Oficina"
@@ -863,7 +863,7 @@ const profiles={
     "cardamomo, iris, sándalo"
   ],
   "97": [
-    "Avainillado, dulce y especiado.",
+    "Vainilla especiada con canela y un toque de flor de azahar.",
     [
       "Citas",
       "Salidas de noche"
@@ -911,11 +911,12 @@ const profiles={
     ""
   ],
   "103": [
-    "Consultá la versión disponible antes de elegir tu decant.",
+    "Lichi jugoso con un corazón floral de rosa y peonía.",
     [
-      "Primera prueba"
+      "Uso diario",
+      "Citas"
     ],
-    ""
+    "lichi, rosa turca, peonía"
   ],
   "104": [
     "Dulce y floral, con salida especiada.",
@@ -1246,7 +1247,7 @@ const profiles={
     "canela, sándalo, vainilla"
   ],
   "145": [
-    "Afrutado y amaderado.",
+    "Piña jugosa sobre un fondo amaderado de abedul y almizcle.",
     [
       "Salidas de noche",
       "Eventos especiales"
@@ -1390,7 +1391,7 @@ const profiles={
     "lichi, peonía, praliné"
   ],
   "163": [
-    "Fresco al inicio, con un fondo dulce.",
+    "Bergamota y manzana frescas con un fondo dulce de vainilla.",
     [
       "Citas",
       "Eventos especiales"
@@ -1446,7 +1447,7 @@ const profiles={
     "sandía, coco, ámbar gris"
   ],
   "170": [
-    "Ambarado, resinoso y especiado.",
+    "Incienso resinoso con cardamomo y pachulí.",
     [
       "Salidas de noche",
       "Eventos especiales"
