@@ -35,7 +35,18 @@
 .hero-links{display:flex;flex-wrap:wrap;gap:8px}
 .recommendation{margin:0 0 36px;padding:clamp(12px,4vw,24px);background:#fff;border:1px solid #deded9;border-radius:7px;scroll-margin-top:90px}
 .recommendation form{display:grid;gap:10px;justify-items:start}
-.recommendation select{width:min(100%,320px);padding:9px;font:inherit}
+.recommendation form fieldset{width:100%}
+.occasion-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px;margin-top:8px}
+.audience-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.occasion-options label,.audience-options label{position:relative;display:block;cursor:pointer}
+.occasion-options input,.audience-options input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.occasion-options label > span,.audience-options label > span{display:block;border:1px solid #deded9;background:#faf9f6;color:#222;border-radius:8px;padding:9px 12px}
+.occasion-options label > span{height:100%;min-height:64px}
+.occasion-options small{display:block;margin-top:3px;color:#555}
+.occasion-options input:checked + span,.audience-options input:checked + span{background:#211e19;color:#fff;border-color:#211e19}
+.occasion-options input:checked + span small{color:#eee8dc}
+.occasion-options input:focus-visible + span,.audience-options input:focus-visible + span{outline:2px solid #806028;outline-offset:2px}
+@media(max-width:560px){.occasion-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .recommendation fieldset{margin:0 0 5px;padding:0;border:0;min-width:0}
 .recommendation legend{font-weight:bold}
 .recommendation fieldset p{margin:5px 0}
@@ -75,8 +86,17 @@
 <main class="wrap"><div class="sizes"><div class="size"><strong>2 ml</strong><span>≈ 25 sprays · explorá</span></div><div class="size"><strong>5 ml</strong><span>≈ 60 sprays · probá</span></div><div class="size"><strong>10 ml</strong><span>≈ 120 sprays · disfrutá</span></div></div><section id="recomendador" class="recommendation" aria-labelledby="recommendation-title">
   <h2 id="recommendation-title" class="section-title">Ayudame a elegir</h2>
   <form id="recommendation-form">
-    <label for="recommendation-occasion"><strong>¿Para qué ocasión lo querés?</strong></label>
-    <select id="recommendation-occasion" required><option value="">Elegí una ocasión</option></select>
+    <fieldset><legend>¿Para qué ocasión lo querés?</legend>
+      <div id="recommendation-occasions" class="occasion-options"></div>
+    </fieldset>
+    <fieldset><legend>¿Qué tipo de fragancia buscás?</legend>
+      <div class="audience-options">
+        <label><input type="radio" name="audience" value="" checked><span>Todas</span></label>
+        <label><input type="radio" name="audience" value="masculina"><span>Masculinas</span></label>
+        <label><input type="radio" name="audience" value="femenina"><span>Femeninas</span></label>
+        <label><input type="radio" name="audience" value="unisex"><span>Unisex</span></label>
+      </div>
+    </fieldset>
     <fieldset><legend>¿Qué tipo de aromas te gustan?</legend>
       <p class="muted">Elegí hasta dos aromas o marcá «Sorprendeme».</p>
       <div id="recommendation-aromas" class="aroma-options"></div>
@@ -1584,14 +1604,34 @@ function recommend(products, occasion, aromaChoices){
   const chosen=new Set(results);
   return {results:results.concat(matches.filter(candidate=>!chosen.has(candidate))).slice(0,recommendationLimit),alternatives};
 }
+const occasionDetails = {
+  'Uso diario':'Para tu rutina',
+  'Oficina':'Trabajo o reuniones',
+  'Citas':'Para un plan de dos',
+  'Salidas de noche':'Cenas, bares o fiestas',
+  'Eventos especiales':'Celebraciones y ocasiones formales',
+  'Actividades al aire libre':'Calor, paseos y planes de día',
+  [anyOccasion]:'Para un aroma versátil'
+};
+const audienceById = new Map();
+const audienceIds = {
+  masculina:[5,6,8,14,15,16,17,19,20,21,23,24,25,26,27,29,30,31,33,34,36,38,39,41,43,44,45,46,47,48,49,50,51,52,54,55,56,64,75,77,78,85,93,107,108,110,111,112,113,114,115,137,142,144,145,146,165],
+  femenina:[2,3,4,7,9,10,11,12,13,18,22,28,35,37,40,42,57,58,59,60,61,62,65,66,67,68,69,70,71,72,73,74,76,80,82,86,89,99,102,103,104,109,116,129,135,168],
+  unisex:[1,32,63,79,81,83,88,90,94,98,105,117,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,134,136,138,139,140,141,143,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,166,167,169,170,171,172]
+};
+for(const [audience,ids] of Object.entries(audienceIds)){
+  for(const id of ids) audienceById.set(id,audience);
+}
 function setupRecommendations(){
   const form=$('recommendation-form');
-  const occasion=$('recommendation-occasion');
+  const occasionOptions=$('recommendation-occasions');
   const options=$('recommendation-aromas');
   const status=$('recommendation-status');
   const results=$('recommendation-results');
   const alternatives=$('recommendation-alternatives');
-  for(const [key,label] of Object.entries(occasions)) occasion.add(new Option(label,key));
+  occasionOptions.innerHTML=Object.entries(occasions).map(([key,label])=>
+    `<label><input type="radio" name="occasion" value="${esc(key)}" required><span><strong>${esc(label)}</strong><small>${esc(occasionDetails[key])}</small></span></label>`
+  ).join('');
   options.innerHTML=Object.entries(aromas).map(([key,label])=>`<label><input type="checkbox" name="aroma" value="${key}"> ${label}</label>`).join('');
   const inputs=[...options.querySelectorAll('input')];
   function choose(){
@@ -1603,7 +1643,10 @@ function setupRecommendations(){
       inputs[0].focus();
       return;
     }
-    const response=recommend(products,occasion.value,new Set(selected.map(input=>input.value)));
+    const occasion=form.elements.namedItem('occasion');
+    const audience=form.elements.namedItem('audience').value;
+    const eligible=audience?products.filter(perfume=>audienceById.get(perfume.id)===audience):products;
+    const response=recommend(eligible,occasion.value,new Set(selected.map(input=>input.value)));
     status.textContent=response.results.length
       ? (response.results.length===1?'Encontramos 1 opción.':`Encontramos ${response.results.length} opciones para vos.`)
       : 'No encontramos coincidencias con esa combinación.';
